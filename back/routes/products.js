@@ -1,8 +1,22 @@
 const express = require('express');
 const router = express.Router();
-const { getProducts, createProduct } = require('../controllers/productController');
+const {
+  getProducts,
+  getProductById,
+  createProduct,
+  updateProduct,
+  deleteProduct,
+} = require('../controllers/productController');
 
-router.get('/', getProducts);      // GET /api/products
-router.post('/', createProduct);   // POST /api/products
+const { protect, adminOnly } = require('../middlewarea/auth');
+
+// Public
+router.get('/', getProducts);
+router.get('/:id', getProductById);
+
+// Admin only
+router.post('/', protect, adminOnly, createProduct);
+router.put('/:id', protect, adminOnly, updateProduct);
+router.delete('/:id', protect, adminOnly, deleteProduct);
 
 module.exports = router;
