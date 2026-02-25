@@ -8,13 +8,13 @@ const {
   deleteProduct,
 } = require('../controllers/productController');
 
-const { protect, adminOnly } = require('../middlewarea/auth');
+const { protect, adminOnly } = require('../middlewareauth.js/auth');
 
-// Public
+// Public routes
 router.get('/', getProducts);
 router.get('/:id', getProductById);
 
-// Admin only
+// Admin-only routes
 router.post('/', protect, adminOnly, createProduct);
 router.put('/:id', protect, adminOnly, updateProduct);
 router.delete('/:id', protect, adminOnly, deleteProduct);
